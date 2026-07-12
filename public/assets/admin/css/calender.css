@@ -1,0 +1,55 @@
+.calendar-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-top:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+
+}
+
+#calendar{
+
+    height:82vh;
+
+}
+
+.fc{
+
+    font-family:Poppins,sans-serif;
+
+}
+
+.fc-toolbar-title{
+
+    font-size:28px;
+
+    font-weight:600;
+
+}
+
+.fc-button{
+
+    border:none !important;
+
+    border-radius:10px !important;
+
+    padding:8px 18px !important;
+
+}
+
+.fc-button-primary{
+
+    background:#B89B5E !important;
+
+}
+
+.fc-button-primary:hover{
+
+    background:#a88b50 !important;
+
+}

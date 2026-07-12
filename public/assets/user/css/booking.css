@@ -1,0 +1,2388 @@
+/*==================================================
+            CHARME BOOKING CSS
+            PART 1
+            Layout • Hero • Progress
+===================================================*/
+
+:root{
+    --ink:#2A1A12;
+    --ink-soft:#4A342A;
+    --terra:#B96A4B;
+    --taupe:#A88C76;
+    --cream:#F4ECE0;
+    --cream-2:#EFE4D3;
+    --white:#FBF7F0;
+
+    --line:rgba(42,26,18,.15);
+    --line-soft:rgba(42,26,18,.08);
+
+    --shadow:
+        0 20px 60px rgba(42,26,18,.06);
+
+    --radius:22px;
+
+    --ease:cubic-bezier(.22,.61,.36,1);
+
+    --f-serif:"Cormorant Garamond",serif;
+    --f-sans:"Poppins",sans-serif;
+
+    --maxw:1350px;
+}
+
+
+/*===================================
+RESET
+===================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:var(--white);
+
+    color:var(--ink);
+
+    font-family:var(--f-sans);
+
+    line-height:1.6;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+button,
+input,
+textarea{
+
+    font-family:inherit;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+section{
+
+    width:100%;
+
+}
+
+
+/*===================================
+BOOKING PAGE
+===================================*/
+
+.booking-page{
+
+    padding:
+
+        90px
+
+        20px
+
+        120px;
+
+    background:
+
+        linear-gradient(
+
+            to bottom,
+
+            var(--cream),
+
+            var(--white)
+
+        );
+
+    min-height:100vh;
+
+}
+
+
+.booking-container{
+
+    max-width:var(--maxw);
+
+    margin:auto;
+
+}
+
+
+
+/*===================================
+HERO
+===================================*/
+
+.booking-hero{
+
+    max-width:850px;
+
+    margin:auto;
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+
+.booking-eyebrow{
+
+    display:inline-block;
+
+    font-size:13px;
+
+    letter-spacing:5px;
+
+    color:var(--terra);
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+
+.booking-hero h1{
+
+    font-family:var(--f-serif);
+
+    font-size:68px;
+
+    font-weight:500;
+
+    line-height:1.1;
+
+    margin-bottom:24px;
+
+    color:var(--ink);
+
+}
+
+
+.booking-hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    font-size:17px;
+
+    color:var(--ink-soft);
+
+    line-height:1.9;
+
+}
+
+
+
+/*===================================
+BOOKING FORM
+===================================*/
+
+#bookingForm{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:45px;
+
+}
+
+
+
+/*===================================
+CARD
+===================================*/
+
+.booking-card{
+
+    background:#fff;
+
+    border:1px solid var(--line-soft);
+
+    border-radius:26px;
+
+    padding:45px;
+
+    box-shadow:var(--shadow);
+
+    transition:.45s var(--ease);
+
+}
+
+
+.booking-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+.booking-hidden{
+
+    display:none;
+
+}
+
+
+
+/*===================================
+CARD HEADER
+===================================*/
+
+.card-header{
+
+    margin-bottom:38px;
+
+}
+
+
+.card-header span{
+
+    display:inline-block;
+
+    color:var(--terra);
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    font-size:12px;
+
+    margin-bottom:12px;
+
+}
+
+
+.card-header h2{
+
+    font-family:var(--f-serif);
+
+    font-size:46px;
+
+    font-weight:500;
+
+    margin-bottom:12px;
+
+}
+
+
+.card-header p{
+
+    max-width:650px;
+
+    color:var(--ink-soft);
+
+    line-height:1.8;
+
+}
+
+
+
+/*===================================
+PROGRESS BAR
+===================================*/
+
+.booking-progress{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+    gap:15px;
+
+}
+
+
+.step{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+
+.step span{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:2px solid var(--taupe);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    background:white;
+
+}
+
+
+.step small{
+
+    margin-top:10px;
+
+    font-size:13px;
+
+    color:var(--ink-soft);
+
+}
+
+
+.step.active span{
+
+    background:var(--terra);
+
+    border-color:var(--terra);
+
+    color:white;
+
+}
+
+
+.progress-line{
+
+    flex:1;
+
+    height:2px;
+
+    background:var(--line);
+
+}
+
+
+
+/*===================================
+SECTION SPACING
+===================================*/
+
+.booking-card+
+
+.booking-card{
+
+    margin-top:5px;
+
+}
+
+
+
+/*===================================
+SMOOTH REVEAL
+===================================*/
+
+.booking-card{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+.booking-hidden{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+}
+
+
+
+/*===================================
+FOCUS
+===================================*/
+
+input:focus,
+textarea:focus,
+button:focus{
+
+    outline:none;
+
+    border-color:var(--terra);
+
+    box-shadow:
+
+        0 0 0 4px
+
+        rgba(185,106,75,.12);
+
+}
+
+
+
+/*===================================
+SCROLLBAR
+===================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--terra);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:var(--cream);
+
+}
+
+
+
+/*===================================
+RESPONSIVE
+===================================*/
+
+@media(max-width:992px){
+
+.booking-hero h1{
+
+    font-size:52px;
+
+}
+
+.card-header h2{
+
+    font-size:38px;
+
+}
+
+.booking-card{
+
+    padding:35px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.booking-page{
+
+    padding:60px 18px;
+
+}
+
+.booking-hero h1{
+
+    font-size:42px;
+
+}
+
+.booking-hero p{
+
+    font-size:15px;
+
+}
+
+.booking-progress{
+
+    overflow-x:auto;
+
+    padding-bottom:10px;
+
+}
+
+.progress-line{
+
+    min-width:45px;
+
+}
+
+.booking-card{
+
+    padding:28px;
+
+}
+
+.card-header h2{
+
+    font-size:32px;
+
+}
+
+}
+
+
+@media(max-width:480px){
+
+.booking-hero h1{
+
+    font-size:34px;
+
+}
+
+.booking-card{
+
+    padding:22px;
+
+}
+
+.step span{
+
+    width:45px;
+
+    height:45px;
+
+}
+
+.step small{
+
+    font-size:11px;
+
+}
+
+}
+/*==================================================
+            CHARME BOOKING CSS
+            PART 2
+        Services • Staff • Calendar • Time
+====================================================*/
+
+
+/*==========================================
+SERVICE GRID
+==========================================*/
+
+.service-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:25px;
+
+}
+
+
+.service-card{
+
+    display:block;
+
+    cursor:pointer;
+
+}
+
+
+.service-radio{
+
+    display:none;
+
+}
+
+
+.service-content{
+
+    background:var(--white);
+
+    border:1px solid var(--line);
+
+    border-radius:20px;
+
+    padding:28px;
+
+    transition:.35s var(--ease);
+
+    height:100%;
+
+}
+
+
+.service-card:hover .service-content{
+
+    transform:translateY(-5px);
+
+    border-color:var(--terra);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.06);
+
+}
+
+
+.service-radio:checked + .service-content{
+
+    border:2px solid var(--terra);
+
+    background:#fffaf6;
+
+    box-shadow:
+
+        0 25px 50px rgba(185,106,75,.12);
+
+}
+
+
+.service-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+
+.service-top h3{
+
+    font-family:var(--f-serif);
+
+    font-size:32px;
+
+    font-weight:600;
+
+}
+
+
+.featured{
+
+    background:var(--terra);
+
+    color:#fff;
+
+    padding:6px 14px;
+
+    border-radius:50px;
+
+    font-size:12px;
+
+    letter-spacing:1px;
+
+}
+
+
+.service-content p{
+
+    color:var(--ink-soft);
+
+    line-height:1.8;
+
+    margin-bottom:24px;
+
+}
+
+
+.service-meta{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-top:18px;
+
+    border-top:1px solid var(--line-soft);
+
+}
+
+
+.service-meta span{
+
+    color:var(--taupe);
+
+    font-size:15px;
+
+}
+
+
+.service-meta strong{
+
+    font-size:22px;
+
+    color:var(--terra);
+
+}
+
+
+
+
+
+/*==========================================
+STAFF GRID
+==========================================*/
+
+.staff-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+}
+
+
+.staff-card{
+
+    background:white;
+
+    border:1px solid var(--line);
+
+    border-radius:22px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    overflow:hidden;
+
+}
+
+
+.staff-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--terra);
+
+    box-shadow:
+
+        0 25px 50px rgba(0,0,0,.06);
+
+}
+
+
+.staff-radio{
+
+    display:none;
+
+}
+
+
+.staff-radio:checked + .staff-body{
+
+    border:2px solid var(--terra);
+
+}
+
+
+.staff-body{
+
+    padding:30px;
+
+    transition:.35s;
+
+}
+
+
+.staff-image{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+}
+
+
+.staff-body h3{
+
+    text-align:center;
+
+    font-family:var(--f-serif);
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+}
+
+
+.staff-role{
+
+    text-align:center;
+
+    color:var(--terra);
+
+    margin-bottom:18px;
+
+    font-size:14px;
+
+}
+
+
+.staff-description{
+
+    text-align:center;
+
+    color:var(--ink-soft);
+
+    font-size:15px;
+
+    line-height:1.8;
+
+}
+
+
+
+
+
+/*==========================================
+CALENDAR
+==========================================*/
+
+.booking-calendar{
+
+    background:white;
+
+    border:1px solid var(--line);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+.calendar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 30px;
+
+    border-bottom:1px solid var(--line-soft);
+
+}
+
+
+.calendar-title{
+
+    font-family:var(--f-serif);
+
+    font-size:32px;
+
+}
+
+
+.calendar-btn{
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    background:var(--cream);
+
+    cursor:pointer;
+
+    border-radius:50%;
+
+    transition:.3s;
+
+}
+
+
+.calendar-btn:hover{
+
+    background:var(--terra);
+
+    color:white;
+
+}
+
+
+.weekdays{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    text-align:center;
+
+    padding:20px;
+
+    font-weight:600;
+
+    color:var(--taupe);
+
+}
+
+
+.calendar-days{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    gap:12px;
+
+    padding:20px;
+
+}
+
+
+.calendar-day{
+
+    aspect-ratio:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    border:1px solid transparent;
+
+}
+
+
+.calendar-day:hover{
+
+    border-color:var(--terra);
+
+}
+
+
+.calendar-day.selected{
+
+    background:var(--terra);
+
+    color:white;
+
+}
+
+
+.calendar-day.disabled{
+
+    opacity:.3;
+
+    pointer-events:none;
+
+}
+
+
+
+
+
+/*==========================================
+TIME SLOTS
+==========================================*/
+
+.time-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:18px;
+
+}
+
+
+.time-slot{
+
+    border:1px solid var(--line);
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+
+.time-slot:hover{
+
+    border-color:var(--terra);
+
+    color:var(--terra);
+
+    transform:translateY(-3px);
+
+}
+
+
+.time-slot.selected{
+
+    background:var(--terra);
+
+    color:white;
+
+    border-color:var(--terra);
+
+}
+
+
+.time-slot.disabled{
+
+    opacity:.4;
+
+    cursor:not-allowed;
+
+}
+
+
+
+
+
+/*==========================================
+LOADING PLACEHOLDER
+==========================================*/
+
+.loading-box{
+
+    width:100%;
+
+    padding:50px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:var(--taupe);
+
+    font-size:16px;
+
+}
+
+
+.empty-state{
+
+    text-align:center;
+
+    padding:70px 20px;
+
+    color:var(--taupe);
+
+}
+
+
+.empty-state h3{
+
+    font-family:var(--f-serif);
+
+    font-size:34px;
+
+    margin-bottom:12px;
+
+}
+
+
+
+
+
+/*==========================================
+RESPONSIVE
+==========================================*/
+
+@media(max-width:1100px){
+
+.service-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.staff-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.time-grid{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.staff-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.time-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.calendar-days{
+
+    gap:8px;
+
+}
+
+.weekdays{
+
+    font-size:13px;
+
+}
+
+.calendar-title{
+
+    font-size:24px;
+
+}
+
+.service-top h3{
+
+    font-size:26px;
+
+}
+
+}
+
+
+@media(max-width:480px){
+
+.time-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.service-content{
+
+    padding:22px;
+
+}
+
+.staff-body{
+
+    padding:24px;
+
+}
+
+.calendar-header{
+
+    padding:18px;
+
+}
+
+.calendar-days{
+
+    padding:14px;
+
+}
+
+}
+/*==================================================
+            CHARME BOOKING CSS
+            PART 3
+      Guest Details • Summary • Payment
+====================================================*/
+
+
+/*==========================================
+BOOKING FORM FIELDS
+==========================================*/
+
+.booking-fields{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:28px;
+
+}
+
+
+.field{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+.field.full{
+
+    grid-column:1/-1;
+
+}
+
+
+.field label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    color:var(--ink-soft);
+
+    margin-bottom:10px;
+
+}
+
+
+.field input,
+
+.field textarea{
+
+    width:100%;
+
+    padding:18px 22px;
+
+    border:1px solid var(--line);
+
+    border-radius:16px;
+
+    background:white;
+
+    font-size:15px;
+
+    transition:.35s var(--ease);
+
+}
+
+
+.field textarea{
+
+    resize:vertical;
+
+    min-height:150px;
+
+}
+
+
+.field input:hover,
+
+.field textarea:hover{
+
+    border-color:var(--taupe);
+
+}
+
+
+.field input:focus,
+
+.field textarea:focus{
+
+    border-color:var(--terra);
+
+    box-shadow:
+
+        0 0 0 5px rgba(185,106,75,.12);
+
+}
+
+
+
+
+
+/*==========================================
+SUMMARY BOX
+==========================================*/
+
+.summary-box{
+
+    background:var(--cream);
+
+    border:1px solid var(--line);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    margin-top:10px;
+
+}
+
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+    font-size:16px;
+
+}
+
+
+.summary-row:last-child{
+
+    margin-bottom:0;
+
+}
+
+
+.summary-row span{
+
+    color:var(--ink-soft);
+
+}
+
+
+.summary-row strong{
+
+    color:var(--ink);
+
+    font-size:17px;
+
+}
+
+
+.summary-row.deposit{
+
+    padding:18px;
+
+    background:white;
+
+    border-radius:14px;
+
+    border:1px dashed var(--terra);
+
+}
+
+
+.summary-row.deposit strong{
+
+    color:var(--terra);
+
+    font-size:22px;
+
+}
+
+
+.summary-box hr{
+
+    margin:28px 0;
+
+    border:none;
+
+    height:1px;
+
+    background:var(--line);
+
+}
+
+
+
+
+
+/*==========================================
+DEPOSIT NOTICE
+==========================================*/
+
+.booking-notice{
+
+    margin-top:35px;
+
+    padding:30px;
+
+    border-left:5px solid var(--terra);
+
+    background:#fffaf7;
+
+    border-radius:18px;
+
+}
+
+
+.booking-notice h4{
+
+    font-family:var(--f-serif);
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+
+.booking-notice p{
+
+    color:var(--ink-soft);
+
+    line-height:1.9;
+
+}
+
+
+
+
+
+/*==========================================
+PAYMENT BUTTON
+==========================================*/
+
+.booking-submit{
+
+    width:100%;
+
+    margin-top:35px;
+
+    padding:20px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:var(--ink);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.35s var(--ease);
+
+}
+
+
+.booking-submit:hover{
+
+    background:var(--terra);
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+        0 20px 45px rgba(185,106,75,.30);
+
+}
+
+
+.booking-submit:active{
+
+    transform:scale(.98);
+
+}
+
+
+
+
+
+/*==========================================
+SUCCESS MESSAGE
+==========================================*/
+
+.booking-success{
+
+    display:none;
+
+    padding:35px;
+
+    text-align:center;
+
+    background:#eef8f1;
+
+    border:1px solid #b8ddc1;
+
+    border-radius:20px;
+
+}
+
+
+.booking-success i{
+
+    font-size:65px;
+
+    color:#2e8b57;
+
+    margin-bottom:18px;
+
+}
+
+
+.booking-success h2{
+
+    font-family:var(--f-serif);
+
+    font-size:42px;
+
+    margin-bottom:12px;
+
+}
+
+
+.booking-success p{
+
+    color:var(--ink-soft);
+
+}
+
+
+
+
+
+/*==========================================
+ERROR
+==========================================*/
+
+.error-text{
+
+    color:#c0392b;
+
+    margin-top:8px;
+
+    font-size:13px;
+
+}
+
+
+.input-error{
+
+    border-color:#c0392b !important;
+
+}
+
+
+
+
+
+/*==========================================
+FADE ANIMATION
+==========================================*/
+
+.fade-up{
+
+    animation:fadeUp .6s ease forwards;
+
+}
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+LOADER
+==========================================*/
+
+.loader{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(185,106,75,.15);
+
+    border-top-color:var(--terra);
+
+    animation:spin .8s linear infinite;
+
+    margin:auto;
+
+}
+
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+BUTTON DISABLED
+==========================================*/
+
+.booking-submit:disabled{
+
+    background:#b7b7b7;
+
+    cursor:not-allowed;
+
+    box-shadow:none;
+
+    transform:none;
+
+}
+
+
+
+
+
+/*==========================================
+SCROLL REVEAL
+==========================================*/
+
+.booking-card{
+
+    animation:cardReveal .7s ease;
+
+}
+
+
+@keyframes cardReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+RESPONSIVE
+==========================================*/
+
+@media(max-width:992px){
+
+.booking-fields{
+
+    grid-template-columns:1fr;
+
+}
+
+.field.full{
+
+    grid-column:auto;
+
+}
+
+.summary-box{
+
+    padding:28px;
+
+}
+
+.booking-notice{
+
+    padding:24px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.summary-row{
+
+    font-size:15px;
+
+}
+
+.summary-row strong{
+
+    font-size:15px;
+
+}
+
+.summary-row.deposit strong{
+
+    font-size:18px;
+
+}
+
+.booking-notice h4{
+
+    font-size:24px;
+
+}
+
+.booking-submit{
+
+    padding:18px;
+
+}
+
+}
+
+
+@media(max-width:480px){
+
+.summary-box{
+
+    padding:22px;
+
+}
+
+.booking-notice{
+
+    padding:18px;
+
+}
+
+.booking-submit{
+
+    font-size:15px;
+
+}
+
+.booking-success h2{
+
+    font-size:30px;
+
+}
+
+}
+.calendar-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fill,minmax(130px,1fr));
+
+    gap:18px;
+
+}
+
+.calendar-day{
+
+    padding:20px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    border:1px solid var(--line);
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.calendar-day:hover{
+
+    border-color:var(--terra);
+
+    transform:translateY(-4px);
+
+}
+
+.calendar-day.selected{
+
+    background:var(--terra);
+
+    color:white;
+
+}
+.time-slots{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fill,minmax(120px,1fr));
+
+    gap:16px;
+
+    margin-top:30px;
+
+}
+
+.time-slot{
+
+    padding:16px;
+
+    background:#fff;
+
+    border:1px solid #ddd;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+.time-slot:hover{
+
+    border-color:#b67352;
+
+    transform:translateY(-3px);
+
+}
+
+.time-slot.selected{
+
+    background:#b67352;
+
+    color:#fff;
+
+    border-color:#b67352;
+
+}
+.review-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    border:1px solid #ececec;
+
+    box-shadow:0 18px 50px rgba(0,0,0,.05);
+
+}
+
+.review-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+}
+
+.review-row span{
+
+    color:#777;
+
+}
+
+.review-row strong{
+
+    font-size:17px;
+
+}
+
+.review-card hr{
+
+    margin:18px 0;
+
+    border:none;
+
+    border-top:1px solid #ececec;
+
+}
+
+.deposit{
+
+    color:#0b8b54;
+
+}
+
+.review-actions{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:35px;
+
+}
+
+@media(max-width:768px){
+
+    .review-actions{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+}
+.guest-card{
+
+    background:#fff;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    border:1px solid #ececec;
+
+    box-shadow:0 18px 50px rgba(0,0,0,.05);
+
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:25px;
+
+}
+
+.full-width{
+
+    grid-column:1/-1;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.form-group label{
+
+    font-weight:600;
+
+    color:#333;
+
+}
+
+.form-group input,
+.form-group textarea{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+
+    outline:none;
+
+    border-color:#b67352;
+
+}
+
+.policy-check{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    margin-top:30px;
+
+}
+
+.guest-actions{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:35px;
+
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/*==================================================
+                DEPOSIT SECTION
+==================================================*/
+
+.deposit-summary{
+
+    margin-top:30px;
+
+    border:1px solid #ececec;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    background:#ffffff;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+
+}
+
+.deposit-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 22px;
+
+    border-bottom:1px solid #f2f2f2;
+
+}
+
+.deposit-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.deposit-row span{
+
+    color:#777;
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+.deposit-row strong{
+
+    color:#111;
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+
+.deposit-row:nth-child(3){
+
+    background:#fff7ef;
+
+}
+
+.deposit-row:nth-child(3) strong{
+
+    color:#d47a00;
+
+    font-size:22px;
+
+}
+
+.deposit-row:nth-child(4){
+
+    background:#fafafa;
+
+}
+
+.deposit-row:nth-child(4) strong{
+
+    color:#333;
+
+}
+
+/*==========================================
+            SECURITY BOX
+==========================================*/
+
+.deposit-security{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin:24px 0;
+
+    padding:18px;
+
+    background:#f8fafc;
+
+    border:1px solid #edf2f7;
+
+    border-radius:14px;
+
+}
+
+.deposit-security i{
+
+    font-size:22px;
+
+    color:#16a34a;
+
+}
+
+.deposit-security h4{
+
+    margin:0;
+
+    font-size:15px;
+
+    color:#222;
+
+}
+
+.deposit-security p{
+
+    margin:4px 0 0;
+
+    color:#666;
+
+    font-size:14px;
+
+    line-height:1.5;
+
+}
+
+/*==========================================
+            PAY BUTTON
+==========================================*/
+
+#payDepositButton{
+
+    width:100%;
+
+    margin-top:30px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#111827;
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#payDepositButton:hover{
+
+    background:#000;
+
+    transform:translateY(-2px);
+
+}
+
+#payDepositButton:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+/*==========================================
+            MOBILE
+==========================================*/
+
+@media(max-width:768px){
+
+    .deposit-row{
+
+        padding:15px;
+
+    }
+
+    .deposit-row strong{
+
+        font-size:16px;
+
+    }
+
+    .deposit-row:nth-child(3) strong{
+
+        font-size:20px;
+
+    }
+
+}
+.confirmation-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    margin-top:20px;
+
+    border:1px solid #EFE7D8;
+
+}
+
+.confirmation-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:14px 0;
+
+    border-bottom:1px solid #F3EEE4;
+
+}
+
+.confirmation-row:last-child{
+
+    border:none;
+
+}
+
+.confirmation-row span{
+
+    color:#7B7468;
+
+}
+
+.confirmation-row strong{
+
+    color:#2B2B2B;
+
+}
+#waitlistModal{
+
+    display:none;
+
+}
+
+#waitlistModal.show{
+
+    display:flex;
+
+}

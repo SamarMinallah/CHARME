@@ -1,0 +1,281 @@
+.calendar-wrapper{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.fc{
+
+    font-family:Poppins,sans-serif;
+
+}
+
+.fc-toolbar-title{
+
+    font-size:24px;
+
+    font-weight:600;
+
+}
+
+.fc-button{
+
+    background:#B89B5E!important;
+
+    border:none!important;
+
+}
+
+.fc-button:hover{
+
+    background:#a98b4f!important;
+
+}
+
+.fc-timegrid-slot{
+
+    height:55px!important;
+
+}
+
+.fc-event{
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:6px;
+
+}
+/* ===========================
+   MODAL
+=========================== */
+
+.appointment-modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(15,23,42,.55);
+    backdrop-filter:blur(8px);
+    z-index:9999;
+
+    overflow-y:auto;
+    padding:30px;
+}
+
+.appointment-modal.show{
+    display:flex;
+}
+
+.appointment-modal-content{
+
+    width:100%;
+    max-width:650px;
+
+    max-height:90vh;
+    overflow-y:auto;
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    box-shadow:0 30px 70px rgba(0,0,0,.18);
+
+    position:relative;
+
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+.close-modal{
+
+    position:absolute;
+
+    top:18px;
+
+    right:22px;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    color:#999;
+}
+
+.close-modal:hover{
+
+    color:#000;
+
+}
+
+.appointment-modal-content h2{
+
+    margin-bottom:28px;
+
+    font-size:28px;
+
+    color:#222;
+
+}
+
+.form-group{
+
+    margin-bottom:18px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#555;
+
+}
+
+.form-control{
+
+    width:100%;
+
+    height:48px;
+
+    padding:0 15px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+}
+
+.form-control:focus{
+
+    outline:none;
+
+    border-color:#B89B5E;
+
+    box-shadow:0 0 0 3px rgba(184,155,94,.15);
+
+}
+
+.btn-primary{
+
+    width:100%;
+
+    margin-top:20px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#B89B5E;
+
+    color:#fff;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+.btn-primary:hover{
+
+    background:#a78a4c;
+
+}
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:25px;
+}
+
+.btn-danger{
+    background:#dc2626;
+    color:#fff;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-danger:hover{
+    background:#b91c1c;
+}
+.modal-confirmed{
+
+    border-top:8px solid #22c55e;
+
+}
+
+.modal-pending{
+
+    border-top:8px solid #f59e0b;
+
+}
+
+.modal-completed{
+
+    border-top:8px solid #3b82f6;
+
+}
+
+.modal-cancelled{
+
+    border-top:8px solid #ef4444;
+
+}
+
+.title-confirmed{
+
+    color:#16a34a;
+
+}
+
+.title-pending{
+
+    color:#d97706;
+
+}
+
+.title-completed{
+
+    color:#2563eb;
+
+}
+
+.title-cancelled{
+
+    color:#dc2626;
+
+}
